@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
 
 interface type {
@@ -12,9 +12,9 @@ interface repo {
   id: number;
 }
 function DemoRender() {
-  const [inf, setInf] = React.useState<type | null>(null);
-  const [repoInfo, setRepoInfo] = React.useState<repo[]>([]);
-  const [search, setSearch] = React.useState<string>("");
+  const [inf, setInf] = useState<type | null>(null);
+  const [repoInfo, setRepoInfo] = useState<repo[]>([]);
+  const [search, setSearch] = useState<string>("");
   useEffect(() => {
     const cached = localStorage.getItem("defaultProfile");
     if (cached) {

@@ -1,4 +1,4 @@
-import React from "react";
+import  {useState} from "react";
 import axios from "axios";
 import "./App.css";
 import DemoRender from "./components/defaultpage";
@@ -16,11 +16,12 @@ interface repo {
   id: number;
 }
 function App() {
-  const [username, setUsername] = React.useState("");
-  const [inf, setInf] = React.useState<type | null>(null);
-  const [repoInfo, setRepoInfo] = React.useState<repo[]>([]);
-  const [error, setError] = React.useState<string>("");
-  const [search, setSearch] = React.useState<string>("");
+  
+  const [username, setUsername] = useState("");
+  const [inf, setInf] = useState<type | null>(null);
+  const [repoInfo, setRepoInfo] = useState<repo[]>([]);
+  const [error, setError] = useState<string>("");
+  const [search, setSearch] = useState<string>("");
   // async function main() {
   //   const response = await axios.get<type>(
   //     `https://api.github.com/users/${username}`,
@@ -29,12 +30,13 @@ function App() {
   // }
 
   async function main() {
-    if (!username.trim()) return;
+    const cleanUsername = username.replace(/\s+/g, "").toLowerCase();
+    if (!cleanUsername) return;
     try {
       setError("");
       const res = await Promise.all([
-        axios.get(`https://api.github.com/users/${username}`),
-        axios.get(`https://api.github.com/users/${username}/repos`),
+        axios.get(`https://api.github.com/users/${cleanUsername}`),
+        axios.get(`https://api.github.com/users/${cleanUsername}/repos`),
       ]);
       setInf(res[0].data);
       setRepoInfo(res[1].data);
@@ -55,10 +57,10 @@ function App() {
         {/* input */}
         <input
           type="text"
-          placeholder="username"
-          value={username.trim()}
+          placeholder="username (lowercase)"
+          value={username}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-            setUsername(e.target.value.toLowerCase())
+            setUsername(e.target.value.replace(/\s+/g, "").toLowerCase())
           }
         />
         {/* button */}
